@@ -1,0 +1,12 @@
+[
+    {
+        "company": "TechFlow Inc",
+        "url": "https://techflow.blog/hiring-struggles",
+        "content": "Our recruiting team is overwhelmed. The high volume of candidates has led to a slow process and long time to hire."
+    },
+    {
+        "company": "DataScale",
+        "url": "https://datascale.io/careers",
+        "content": "We are looking for 500 engineers this quarter to scale our operations."
+    }
+]

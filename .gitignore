@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+outputs/hiring_signals.json
+.DS_Store

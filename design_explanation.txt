@@ -1,0 +1,7 @@
+Data Ingestion Approach: I used a local file-based ingestion method where JSON data is read from the data/ directory. This simulates a real-world scenario where data might be fetched from an RSS feed or scraped from a public page.
+
+Scoring Logic: The system uses a rule-based approach. It maps specific "Pain Themes" (like Recruiter Overload) to a list of keywords. Every time a keyword is found using Regex, the signal_score increases by 25 points (capped at 100).
+
+Assumptions: It is assumed that the input text is in English and that hiring pain is expressed through specific professional keywords.
+
+Limitations: Since this does not use an LLM (per requirements), it cannot detect sarcasm or very complex context; it relies purely on keyword presence and frequency.
