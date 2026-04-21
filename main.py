@@ -1,24 +1,24 @@
 import json
-import os
 from signals.hiring_pain_detector import HiringPainDetector
 from utils.helpers import save_output
 
-def load_input_data(filepath):
-    """Handles the data ingestion requirement by reading the sample file."""
-    if not os.path.exists(filepath):
-        print(f"Error: {filepath} not found.")
-        return []
+def handler(event, context=None):
+    """
+    This is the Entry Point (Serverless Handler).
+    'event' would normally be the data coming from an API call or a file upload.
+    """
+    print("Function triggered. Processing signals...")
     
-    with open(filepath, 'r') as f:
-        # Assuming your input_samples.txt contains a JSON list
-        return json.load(f)
+    # In serverless, we often get data directly from the 'event'
+    # but for this local task, we read our input file
+    try:
+        with open("data/input_samples.txt", "r") as f:
+            sample_data = json.load(f)
+    except FileNotFoundError:
+        return {"status": "error", "message": "Input data not found"}
 
-def run_detection_workflow():
     detector = HiringPainDetector()
     detected_signals = []
-
-    # Ingest data from the data folder
-    sample_data = load_input_data("data/input_samples.txt")
 
     for entry in sample_data:
         signal = detector.process_source(entry)
@@ -27,8 +27,11 @@ def run_detection_workflow():
 
     if detected_signals:
         save_output(detected_signals, "hiring_signals.json")
-    else:
-        print("No signals detected.")
+        return {"status": "success", "signals_found": len(detected_signals)}
+    
+    return {"status": "no_signals", "message": "Processed but found nothing"}
 
 if __name__ == "__main__":
-    run_detection_workflow()
+    # Simulate a serverless trigger locally
+    result = handler(event={})
+    print(result)
